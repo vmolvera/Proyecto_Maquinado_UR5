@@ -12,8 +12,8 @@ Modelar y simular el grabado de las letras **IBERO** con un UR5, desde el cálcu
 
 ## Objetivos específicos
 
-1. Obtener la cinemática directa mediante Denavit–Hartenberg y calcular el Jacobiano geométrico de la brida.
-2. Resolver la cinemática inversa geométrica para dos orientaciones del TCP en un mismo punto de aproximación.
-3. Implementar el control cinemático de posición mediante la pseudoinversa del Jacobiano y evaluar la respuesta ante un punto fijo.
-4. Planificar el recorrido de grabado con interpolación quíntica y con curvas paramétricas en las letras B, R y O.
-5. Visualizar la trayectoria y el surco simulado, y documentar la evidencia con el video y el modelo de la placa.
+1. Obtener la cinemática directa mediante Denavit–Hartenberg y calcular el Jacobiano geométrico del TCP.
+2. Resolver por Levenberg–Marquardt las poses del TCP en el punto de corte I_C y en la pose inclinada Aproximacion.
+3. Implementar el control cinemático de posición del TCP mediante la pseudoinversa del Jacobiano.
+4. Planificar el grabado con perfiles quínticos y curvas paramétricas de interpolación PCHIP.
+5. Documentar los perfiles cartesianos, la ejecución en RoboDK y la geometría del surco.
