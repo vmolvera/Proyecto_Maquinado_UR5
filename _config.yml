@@ -1,0 +1,16 @@
+title: IBERO | Maquinado UR5
+description: Portafolio de Robótica sobre el grabado IBERO con un UR5, MATLAB y RoboDK.
+lang: es-MX
+baseurl: /Proyecto_Maquinado_UR5
+url: https://vmolvera.github.io
+remote_theme: just-the-docs/just-the-docs
+plugins:
+  - jekyll-remote-theme
+search_enabled: true
+heading_anchors: true
+aux_links:
+  Código en GitHub:
+    - https://github.com/vmolvera/Proyecto_Maquinado_UR5
+exclude:
+  - README.md
+  - Guia_Cinematica_Inversa_IBERO.md
