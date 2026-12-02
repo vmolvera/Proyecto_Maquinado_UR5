@@ -6,24 +6,32 @@ nav_order: 8
 
 # Resultados
 
-## Evidencia de la simulación
+## Perfiles cartesianos calculados en MATLAB
 
-El video presenta una visualización geométrica del grabado a partir de la trayectoria definida en RoboDK. La estación también puede reproducir el movimiento del UR5. Su macro de Python calcula la posición de la fresa y actualiza la malla del bloque en las zonas recorridas bajo la superficie.
+[![Gráfica de MATLAB con los perfiles de posición, velocidad y aceleración del TCP](https://github.com/vmolvera/Proyecto_Maquinado_UR5/releases/download/v1.0.0/evidencia-perfiles-matlab.jpg)](https://github.com/vmolvera/Proyecto_Maquinado_UR5/releases/download/v1.0.0/evidencia-perfiles-matlab.jpg)
 
-<video controls preload="metadata" width="720" poster="{{ '/vista-grabado.jpg' | relative_url }}" style="max-width: 100%; height: auto;">
-  <source src="{{ '/Video_Grabado_IBERO.mp4' | relative_url }}" type="video/mp4">
+*Figura 1. Referencias cartesianas de la punta de la fresa respecto al marco Superficie.*
+
+| Panel | Lectura |
+| --- | --- |
+| Posición [mm] | X e Y describen el recorrido sobre la placa. Z alterna entre el nivel de corte y las alturas de retirada. |
+| Velocidad [mm/s] | Las curvas muestran los cambios de sentido en X e Y. Los pulsos de Z corresponden al descenso y a la retirada. |
+| Aceleración [mm/s²] | Los cambios más pronunciados se observan alrededor de 20–25 s. La gráfica usa el gradiente numérico de las velocidades deseadas. |
+
+El recorrido usa **66 objetivos, 127 s de tiempo planificado y 1 271 muestras** a intervalos de 0.1 s. Para calcular el error de seguimiento se requiere registrar el TCP durante la ejecución y alinear ese registro con la referencia.
+
+## Ejecución en RoboDK
+
+<video controls playsinline preload="metadata" width="720" style="max-width:100%;height:auto;">
+  <source src="https://github.com/vmolvera/Proyecto_Maquinado_UR5/releases/download/v1.0.0/evidencia-ejecucion-robodk.mp4" type="video/mp4">
 </video>
 
-[Descargar video](Video_Grabado_IBERO.mp4) · [Descargar placa grabada en STL](Placa_IBERO_grabada.stl)
+*Video 1. Simulación del grabado con el UR5, la fresa y la placa IBERO.*
 
-## Datos disponibles
+[Descargar grabación MP4](https://github.com/vmolvera/Proyecto_Maquinado_UR5/releases/download/v1.0.0/evidencia-ejecucion-robodk.mp4) · [Descargar estación final](https://github.com/vmolvera/Proyecto_Maquinado_UR5/releases/download/v1.0.0/UR5.rdk)
 
-| Elemento | Evidencia |
-| --- | --- |
-| Programa de maquinado | Estación `UR5_Grabado_IBERO.rdk` |
-| Profundidad nominal | 1 mm en los objetivos de corte |
-| Datos de la trayectoria | 69 objetivos en `objetivos_IBERO.csv`, con posición y articulaciones |
-| Registro visual | Video de aproximadamente 23 segundos y modelo STL de la placa |
-| Validación numérica | El código está preparado para reportar errores de pose y comparar los perfiles de rapidez. Las salidas numéricas de MATLAB quedan pendientes de incorporar al portafolio. |
+## Visualización del surco
 
-El surco mostrado corresponde a una simulación geométrica. La profundidad y la calidad superficial en una pieza real quedan pendientes de medición.
+La animación geométrica muestra el trazo IBERO sobre la placa con una profundidad nominal de 1 mm. El STL permite inspeccionar la geometría del surco simulado.
+
+[Ver animación del grabado](Video_Grabado_IBERO.mp4) · [Descargar placa grabada en STL](Placa_IBERO_grabada.stl)
