@@ -8,8 +8,6 @@ nav_order: 1
 
 ## Proyecto final de Robótica
 
-**Universidad Iberoamericana Ciudad de México · Otoño 2026**
-
 El proyecto desarrolla el recorrido de una fresa montada en un UR5 para grabar las letras **IBERO** sobre una placa. MATLAB se utiliza para calcular la cinemática y planificar el movimiento. RoboDK permite reproducir el programa de maquinado y visualizar el surco en la simulación.
 
 ---
