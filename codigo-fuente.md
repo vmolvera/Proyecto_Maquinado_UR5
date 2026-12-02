@@ -6,28 +6,18 @@ nav_order: 9
 
 # Código fuente
 
+[Descargar el proyecto completo](https://github.com/vmolvera/Proyecto_Maquinado_UR5/releases/download/v1.0.0/Proyecto_Maquinado_UR5_Final.zip){: .btn .btn-primary }
+
 | Archivo | Función |
 | --- | --- |
-| [cd2_ur5.m](cd2_ur5.m) | Cinemática directa y Jacobiano geométrico de la brida |
-| [cinematica_inversa_IBERO.m](cinematica_inversa_IBERO.m) | Solución geométrica, verificación y planificación |
-| [objetivos_IBERO.csv](objetivos_IBERO.csv) | Objetivos y ángulos articulares exportados de RoboDK |
-| [control_cinematico_UR5.m](control_cinematico_UR5.m) | Control cinemático de posición de la brida |
-| [control_cinematico_UR5_TCP.m](control_cinematico_UR5_TCP.m) | Control cinemático de posición de la fresa |
-| [Ejecutar_grabado_IBERO.py](Ejecutar_grabado_IBERO.py) | Reproducción del programa y actualización visual del surco |
-| [UR5_Grabado_IBERO.rdk](UR5_Grabado_IBERO.rdk) | Estación de RoboDK del proyecto |
+| [cd_ur5.m](https://github.com/vmolvera/Proyecto_Maquinado_UR5/releases/download/v1.0.0/cd_ur5.m) | Cinemática directa simbólica y Jacobiano geométrico del TCP |
+| [ci_ur5.m](https://github.com/vmolvera/Proyecto_Maquinado_UR5/releases/download/v1.0.0/ci_ur5.m) | Cinemática inversa por Levenberg–Marquardt para las poses I_C y Aproximacion |
+| [cc_ur5.m](https://github.com/vmolvera/Proyecto_Maquinado_UR5/releases/download/v1.0.0/cc_ur5.m) | Control cinemático del TCP e integración con ode45 |
+| [t_ur5.m](https://github.com/vmolvera/Proyecto_Maquinado_UR5/releases/download/v1.0.0/t_ur5.m) | Planificación del grabado, referencias cartesianas y reproducción en RoboDK |
+| [UR5.rdk](https://github.com/vmolvera/Proyecto_Maquinado_UR5/releases/download/v1.0.0/UR5.rdk) | Estación final con el UR5, la fresa, la placa y los objetivos |
 
-## Cálculo en MATLAB
+## Ejecución en MATLAB y RoboDK
 
-Coloca el archivo de cinemática inversa y el CSV en la misma carpeta de MATLAB. Ejecuta:
+`cd_ur5` requiere Symbolic Math Toolbox. Para ejecutar `ci_ur5`, `cc_ur5` o `t_ur5`, abre `UR5.rdk`, agrega la API de RoboDK al Path de MATLAB y selecciona el modo de simulación en RoboDK. Ejecuta cada script por separado.
 
-```matlab
-resultados = cinematica_inversa_IBERO();
-```
-
-La ejecución genera una tabla para las dos orientaciones y compara gráficamente los recorridos y velocidades. Para `cd2_ur5.m` se requiere Symbolic Math Toolbox.
-
-## Animación en RoboDK
-
-Abre la estación y agrega la API de RoboDK al Path de MATLAB para usar los modos `orientaciones`, `quintico` o `parametricas`. La macro Python utiliza la API `robodk` y el modo de simulación para representar el surco sobre el bloque.
-
-[Consultar la guía de ejecución en GitHub](https://github.com/vmolvera/Proyecto_Maquinado_UR5/blob/main/Guia_Cinematica_Inversa_IBERO.md)
+[Consultar las evidencias de ejecución](resultados.html)
