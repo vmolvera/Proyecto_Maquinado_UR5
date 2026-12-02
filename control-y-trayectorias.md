@@ -6,14 +6,18 @@ nav_order: 6
 
 # Control cinemático
 
-## Control de posición
+[cc_ur5.m](https://github.com/vmolvera/Proyecto_Maquinado_UR5/releases/download/v1.0.0/cc_ur5.m) calcula la posición del TCP en el marco base y aplica realimentación cartesiana mediante la pseudoinversa del Jacobiano lineal de 3 × 6.
 
-Los scripts de control usan la pseudoinversa del Jacobiano de posición de 3 × 6. El término de realimentación depende de la diferencia entre la posición deseada y la posición calculada por cinemática directa.
+**q̇ = pinv(J) · (Ẋd + K · (Xd − X))**
 
-```text
-q̇ = pinv(J) · (Ẋd + K · (Xd − X))
-```
+| Parámetro | Valor |
+| --- | --- |
+| Configuración inicial [°] | [0, −90, −90, 0, 90, 0] |
+| Referencia cartesiana [m] | [0.5, 0.5, 0.5] |
+| Velocidad deseada | [0, 0, 0] |
+| Ganancia K | Identidad 3 × 3 |
+| Horizonte y paso de salida | 35 s y 0.1 s |
 
-Los dos casos prueban un objetivo fijo **Xd = [0.5, 0.5, 0.5] m** con ganancia identidad y velocidad deseada nula. MATLAB integra la ecuación con `ode45`. Un script usa la posición de la brida y el otro incorpora el desplazamiento de la fresa para controlar el TCP.
+MATLAB integra las velocidades articulares con `ode45`. RoboDK reproduce una muestra de cada diez y la configuración final mediante `MoveJ`.
 
 [Ver la planificación del grabado](trayectorias.html)
