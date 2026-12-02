@@ -6,8 +6,8 @@ nav_order: 10
 
 # Conclusiones
 
-El proyecto integró el modelo DH del UR5 con los marcos de la fresa y de la placa para plantear el grabado en coordenadas de la pieza. Esa composición permite verificar la pose de la punta a partir de las articulaciones y resolver el movimiento requerido desde los objetivos cartesianos.
+El modelo DH del UR5 incorpora la transformación fija de la fresa. Esto permite obtener la pose de la punta y su Jacobiano para el control cartesiano de posición.
 
-La solución geométrica permite estudiar dos orientaciones en un mismo punto y calcular las articulaciones del recorrido. La planificación quíntica conecta los objetivos de la estación, mientras que la variante paramétrica interpola los contornos curvos de B, R y O.
+La cinemática inversa numérica resuelve dos poses distintas en el marco Superficie. El método de Levenberg–Marquardt obtiene la configuración de la brida y el cálculo reconstruye la pose del TCP para cuantificar sus errores de posición y orientación.
 
-La evidencia de RoboDK permite revisar la secuencia de aproximación, corte y retirada, además del surco virtual. Queda por incorporar la comparación cuantitativa de ambos recorridos y contrastar la profundidad nominal con una medición física.
+La planificación combina perfiles quínticos con interpolación PCHIP en un único recorrido. La gráfica de MATLAB documenta los perfiles deseados durante los 127 s planificados. La grabación de RoboDK permite observar la aproximación, el corte y la retirada de la herramienta. Para evaluar el error de seguimiento se requiere registrar el TCP durante la ejecución.
