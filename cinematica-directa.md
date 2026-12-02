@@ -6,9 +6,7 @@ nav_order: 4
 
 # Cinemática directa
 
-Se utiliza el convenio estándar de Denavit–Hartenberg. Cada transformación aplica la rotación articular alrededor de Z, la traslación en Z, la traslación en X y la rotación en X, en ese orden. El producto de las seis matrices proporciona la pose de la brida respecto a la base.
-
-## Parámetros del UR5
+[cd_ur5.m](https://github.com/vmolvera/Proyecto_Maquinado_UR5/releases/download/v1.0.0/cd_ur5.m) aplica el convenio estándar de Denavit–Hartenberg. El producto de las seis transformaciones articulares da la pose de la brida en la base del UR5. Para calcular la pose del TCP, se agrega la transformación fija de la fresa.
 
 | Articulación | a [m] | d [m] | α [rad] |
 | --- | ---: | ---: | ---: |
@@ -19,17 +17,6 @@ Se utiliza el convenio estándar de Denavit–Hartenberg. Cada transformación a
 | 5 | 0 | 0.09465 | −π/2 |
 | 6 | 0 | 0.0823 | 0 |
 
-## Pose de la fresa
+La herramienta tiene un desplazamiento de [278.6, 0, 88] mm y una rotación de 90° alrededor de Y respecto de la brida. Para expresar la pose del TCP en el marco de la placa se premultiplica la pose en la base por la inversa de la transformación del marco Superficie.
 
-La estación define un desplazamiento del TCP respecto a la brida de **[278.6, 0, 88] mm** y una rotación de **90° alrededor de Y**. El cálculo compone la pose de la brida con la de la herramienta y después expresa el resultado en el marco de la placa.
-
-```text
-T_base_TCP        = T_base_6 · T_6_TCP
-T_Superficie_TCP  = inv(T_base_Superficie) · T_base_TCP
-```
-
-## Jacobiano geométrico
-
-El script obtiene el bloque lineal derivando la posición de la brida respecto a las seis articulaciones. El bloque angular reúne los ejes Z del marco anterior a cada articulación. Su combinación da un Jacobiano de 6 × 6.
-
-El script [cd2_ur5.m](cd2_ur5.m) calcula la brida y el Jacobiano de forma simbólica. Sus campos opcionales admiten las matrices de herramienta y placa para comparar el TCP con un objetivo de RoboDK. La cinemática inversa ya incorpora esas matrices con las traslaciones en metros.
+El Jacobiano geométrico del TCP es de 6 × 6. Su bloque lineal se obtiene derivando la posición de la punta respecto a las seis articulaciones. El bloque angular contiene los ejes Z de los marcos que preceden a cada articulación, expresados en la base.
