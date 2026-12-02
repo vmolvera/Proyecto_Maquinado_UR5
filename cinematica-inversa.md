@@ -6,22 +6,41 @@ nav_order: 5
 
 # Cinemática inversa
 
-[ci_ur5.m](ci_ur5.m) calcula la configuración articular para dos poses de la fresa mediante **Levenberg–Marquardt**. Convierte primero el objetivo del TCP del marco **Superficie** al marco base y, mediante la transformación fija de la herramienta, obtiene la pose deseada de la brida.
+La cinemática inversa calcula qué ángulos articulares debe adoptar el UR5 para que la punta de la fresa alcance una posición y una orientación determinadas. En [ci_ur5.m](ci_ur5.m) se resuelven dos poses respecto a la placa mediante **Levenberg–Marquardt**. La primera representa el corte en la letra I. La segunda representa una aproximación inclinada y permite evaluar el algoritmo con una orientación diferente.
+
+## Poses de prueba
+
+| Pose | Posición del TCP en Superficie [mm] | Orientación del TCP |
+| --- | --- | --- |
+| `I_C` | [−75, −25, −1] | Fresa perpendicular a la placa. R₁ = diag(1, −1, −1) |
+| `Aproximacion` | [0, 0, 50] | Fresa inclinada 20° respecto a la orientación de corte. R₂ = R₁ · Rᵧ(20°) |
+
+En la primera pose, el eje Z del TCP apunta hacia la placa y la coordenada Z sitúa la punta 1 mm por debajo de su cara superior. Para la segunda, el script compone R₁ con una rotación alrededor del eje Y local de la herramienta y sitúa el TCP 50 mm por encima de la superficie.
+
+## Conversión del objetivo a la brida
+
+El objetivo de cada pose se expresa en el marco **Superficie**. El cálculo de cinemática directa dentro del algoritmo llega hasta la brida, por lo que primero se transforma el objetivo a la base y luego se retira matemáticamente la transformación fija de la fresa. En el código, `EF` representa esa transformación.
 
 ```text
 T_base_TCP_d   = T_base_Superficie · T_Superficie_TCP_d
-T_base_brida_d = T_base_TCP_d · inv(T_brida_TCP)
+T_base_brida_d = T_base_TCP_d · inv(EF)
 ```
 
-## Poses evaluadas
+## Levenberg–Marquardt
 
-| Pose | TCP en Superficie [mm] | Orientación de la fresa |
-| --- | --- | --- |
-| `I_C` | [−75, −25, −1] | Perpendicular a la placa, con R₁ = diag(1, −1, −1) |
-| `Aproximacion` | [0, 0, 50] | R₂ = R₁ · Rᵧ(20°) |
+1. Reiniciar las dos poses con la misma semilla, **[36.4611, −135.0902, −84.4959, 39.5861, −36.4611, 90]°**, y un amortiguamiento inicial μ de 10⁻³.
+2. Calcular la pose actual de la brida y su Jacobiano geométrico de 6 × 6. El error de posición es la diferencia entre la posición deseada y la actual. El error vectorial de orientación se obtiene de los productos cruzados entre los ejes actuales y deseados.
+3. Proponer un incremento articular Δq con el sistema amortiguado. Si la configuración candidata reduce el error, aceptarla y dividir μ entre 10. Si el error no disminuye, conservar la configuración anterior y multiplicar μ por 10.
+4. Terminar al alcanzar la tolerancia interna de 10⁻⁸ o el límite de 1 000 iteraciones. El script genera un error si la última configuración aceptada no cumple la tolerancia.
 
-## Método numérico y verificación
+```text
+e  = [e_posición; e_orientación]
+(Jᵀ J + μ I₆) · Δq = Jᵀ e
+q_candidata = q + Δq
+```
 
-Cada pose parte de la misma semilla articular con amortiguamiento inicial de 10⁻³. El algoritmo combina los errores de posición y orientación de la brida con su Jacobiano geométrico de 6 × 6. Divide el amortiguamiento entre 10 si el paso reduce el error y lo multiplica por 10 si se rechaza el paso. El cálculo usa una tolerancia de 10⁻⁸ y un máximo de 1 000 iteraciones.
+## Comprobación de las dos orientaciones
 
-Para cada configuración obtenida, el script vuelve a calcular el TCP en el marco de la placa. Reporta los seis ángulos articulares, el número de iteraciones, el tiempo de cálculo y los errores de posición y orientación en mm y grados. En RoboDK muestra las dos configuraciones con `setJoints`.
+Después de resolver cada pose, el script vuelve a calcular la cinemática directa, compone la transformación de la fresa y expresa el TCP alcanzado en el marco de la placa. Obtiene el error de posición como distancia entre ambas puntas y el error de orientación como el ángulo de la rotación relativa entre la orientación deseada y la alcanzada. Reporta esos errores en **mm y grados**, junto con los seis ángulos articulares, el número de iteraciones y el tiempo de cómputo.
+
+En RoboDK, `setJoints` coloca el robot en cada configuración para visualizar la orientación obtenida. La secuencia de maquinado se genera en el apartado de [trayectorias](trayectorias.html).
