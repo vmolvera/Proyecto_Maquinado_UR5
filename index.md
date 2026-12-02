@@ -8,9 +8,11 @@ nav_order: 1
 
 ## Proyecto final de Robótica
 
-Universidad Iberoamericana Ciudad de México · Otoño 2026
+**Universidad Iberoamericana Ciudad de México · Otoño 2026**
 
 El proyecto desarrolla el recorrido de una fresa montada en un UR5 para grabar las letras **IBERO** sobre una placa. MATLAB se utiliza para calcular la cinemática y planificar el movimiento. RoboDK permite reproducir el programa de maquinado y visualizar el surco en la simulación.
+
+---
 
 ## Información del proyecto
 
@@ -24,11 +26,15 @@ El proyecto desarrolla el recorrido de una fresa montada en un UR5 para grabar l
 | Plataformas | MATLAB, RoboDK y Python |
 | Autor | Víctor Manuel Olvera de la Cruz |
 
+---
+
 ## Visualización del grabado
 
 [![Visualización geométrica de la placa grabada](vista-grabado.jpg)](Video_Grabado_IBERO.mp4)
 
 [▶ Ver video del grabado simulado](Video_Grabado_IBERO.mp4){: .btn .btn-primary }
+
+---
 
 ## Desarrollo
 
