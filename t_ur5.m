@@ -16,17 +16,23 @@ path = RDK.getParam('PATH_LIBRARY'); %Configuración de librería
 RDK.ItemList(); %Para visualizar todos los elementos disponibles en RoboDK
 RDK.setRunMode(1); %Simulacion
 
-robot = RDK.Item('UR5', RDK.ITEM_TYPE_ROBOT);
+robot = RDK.Item('UR5 - Maquinado IBERO', RDK.ITEM_TYPE_ROBOT);
+if ~robot.Valid() || ~strcmp(robot.Name(),'UR5 - Maquinado IBERO')
+    robot = RDK.Item('UR5', RDK.ITEM_TYPE_ROBOT);
+end
 % En la estación UR5.rdk el nombre del marco termina con un espacio.
 nombreRef = 'Superficie ';
 ref = RDK.Item(nombreRef, RDK.ITEM_TYPE_FRAME);
-tool = RDK.Item('Fresa_IBERO', RDK.ITEM_TYPE_TOOL);
+tool = RDK.Item('Est. herr: Fresa_IBERO', RDK.ITEM_TYPE_TOOL);
+if ~tool.Valid() || ~strcmp(tool.Name(),'Est. herr: Fresa_IBERO')
+    tool = RDK.Item('Fresa_IBERO', RDK.ITEM_TYPE_TOOL);
+end
 
-assert(robot.Valid() && strcmp(robot.Name(),'UR5'), ...
-    'No se encuentra el robot "UR5" en la estación activa. Abre UR5.rdk.');
+assert(robot.Valid() && any(strcmp(robot.Name(),{'UR5 - Maquinado IBERO','UR5'})), ...
+    'No se encuentra el UR5 del proyecto en la estación activa. Abre UR5.rdk.');
 assert(ref.Valid() && strcmp(ref.Name(),nombreRef), ...
     'No se encuentra el marco "Superficie " (con espacio final). Abre UR5.rdk.');
-assert(tool.Valid() && strcmp(tool.Name(),'Fresa_IBERO'), ...
+assert(tool.Valid() && any(strcmp(tool.Name(),{'Est. herr: Fresa_IBERO','Fresa_IBERO'})), ...
     'No se encuentra la herramienta "Fresa_IBERO". Abre UR5.rdk.');
 
 robot.setPoseFrame(ref);

@@ -4,6 +4,8 @@ Proyecto final de Robótica de la Universidad Iberoamericana Ciudad de México. 
 
 **[Abrir el portafolio](https://vmolvera.github.io/Proyecto_Maquinado_UR5/)**
 
+[Descargar la entrega final v1.0.0](https://github.com/vmolvera/Proyecto_Maquinado_UR5/releases/download/v1.0.0/Proyecto_Maquinado_UR5_Final.zip)
+
 ## Contenido
 
 - [Inicio](index.md)

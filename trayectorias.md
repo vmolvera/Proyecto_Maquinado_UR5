@@ -17,7 +17,7 @@ nav_order: 7
 
 El perfil temporal se obtiene con s(h) = 10h³ − 15h⁴ + 6h⁵, donde h recorre de 0 a 1 en cada tramo. La planificación usa 66 objetivos nombrados, abarca 127 s de tiempo de referencia y produce 1 271 muestras con paso de 0.1 s. El script comprueba la orientación de los objetivos, la altura positiva en los traslados y la profundidad constante dentro de cada grupo de corte.
 
-En la estación publicada, el nombre del marco termina con un espacio. El script busca `Superficie ` de forma explícita y comprueba que la estación contiene los elementos requeridos.
+En la estación publicada, el nombre del marco termina con un espacio. El script busca `Superficie ` de forma explícita y comprueba que la estación contiene los elementos requeridos. El robot de la entrega aparece como `UR5 - Maquinado IBERO` en el árbol de RoboDK.
 
 ## Perfiles y reproducción
 

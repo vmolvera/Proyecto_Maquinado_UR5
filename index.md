@@ -12,6 +12,8 @@ nav_order: 1
 
 El proyecto desarrolla el recorrido de una fresa montada en un UR5 para grabar las letras **IBERO** sobre una placa. MATLAB se utiliza para calcular la cinemática y planificar el movimiento. RoboDK permite reproducir el programa de maquinado y visualizar el surco en la simulación.
 
+[Descargar la entrega final v1.0.0](https://github.com/vmolvera/Proyecto_Maquinado_UR5/releases/download/v1.0.0/Proyecto_Maquinado_UR5_Final.zip){: .btn .btn-primary }
+
 ---
 
 ## Información del proyecto
