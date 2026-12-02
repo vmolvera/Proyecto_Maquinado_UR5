@@ -34,7 +34,3 @@ La lectura conjunta permite distinguir cuándo la fresa recorre un trazo y cuán
 El video permite observar la secuencia de grabado y el movimiento de la fresa respecto a la placa. El script lleva el robot a la primera pose con `MoveJ` y después envía las poses cartesianas del recorrido con `MoveL`. La estación mantiene la fresa perpendicular a la placa durante esa secuencia.
 
 [Descargar grabación MP4](evidencia-ejecucion-robodk.mp4) · [Descargar estación final](UR5.rdk)
-
-## Alcance de los resultados
-
-La gráfica caracteriza el movimiento previsto y el video muestra su reproducción en el entorno simulado. Los 127 s corresponden al tiempo de referencia en MATLAB. Cuantificar el error de seguimiento requeriría registrar la posición del TCP durante la ejecución y compararla con la referencia usando la misma base de tiempo.
