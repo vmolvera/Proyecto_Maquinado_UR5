@@ -6,8 +6,6 @@ nav_order: 9
 
 # Código fuente
 
-[Descargar la entrega final v1.0.0](https://github.com/vmolvera/Proyecto_Maquinado_UR5/releases/download/v1.0.0/Proyecto_Maquinado_UR5_Final.zip){: .btn .btn-primary }
-
 | Archivo final | Función |
 | --- | --- |
 | [cd_ur5.m](cd_ur5.m) | Cinemática directa simbólica y Jacobiano geométrico del TCP |
