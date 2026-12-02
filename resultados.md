@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 6. Resultados
-nav_order: 7
+title: 7. Resultados
+nav_order: 8
 ---
 
 # Resultados
