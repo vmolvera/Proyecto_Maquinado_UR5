@@ -17,3 +17,8 @@ Proyecto final de Robótica de la Universidad Iberoamericana Ciudad de México. 
 - [Código fuente](codigo-fuente.md)
 - [Conclusiones](conclusiones.md)
 - [Referencias](referencias.md)
+
+
+## Consulta rápida
+
+[Ver los resultados del maquinado IBERO](https://vmolvera.github.io/Proyecto_Maquinado_UR5/resultados.html)
