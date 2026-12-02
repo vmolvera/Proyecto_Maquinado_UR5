@@ -6,8 +6,10 @@ nav_order: 10
 
 # Conclusiones
 
-El modelo DH del UR5 incorpora la transformación fija de la fresa. Esto permite obtener la pose de la punta y su Jacobiano para el control cartesiano de posición.
+El modelo DH del UR5 incorpora la transformación fija de la fresa. Así se obtiene la pose del TCP y se deriva su Jacobiano para el control cartesiano de posición.
 
-La cinemática inversa numérica resuelve dos poses distintas en el marco Superficie. El método de Levenberg–Marquardt obtiene la configuración de la brida y el cálculo reconstruye la pose del TCP para cuantificar sus errores de posición y orientación.
+La cinemática inversa numérica plantea dos casos con objetivos distintos en el marco **Superficie**. El cálculo resuelve la pose de la brida mediante Levenberg–Marquardt y reconstruye la pose del TCP para cuantificar el error de posición y orientación.
 
-La planificación combina perfiles quínticos con interpolación PCHIP en un único recorrido. La gráfica de MATLAB documenta los perfiles deseados durante los 127 s planificados. La grabación de RoboDK permite observar la aproximación, el corte y la retirada de la herramienta. Para evaluar el error de seguimiento se requiere registrar el TCP durante la ejecución.
+La planificación integra el perfil quíntico y la interpolación paramétrica en un único recorrido. Los perfiles de posición, velocidad y aceleración permiten examinar las transiciones entre grupos, mientras que RoboDK permite observar la secuencia de aproximación, corte y retirada.
+
+La gráfica de MATLAB documenta los perfiles deseados de la fresa a lo largo de los 127 s planificados. La grabación de RoboDK muestra el movimiento sobre la placa y complementa la visualización geométrica del surco. Estas evidencias permiten revisar la planificación y su reproducción en simulación. La evaluación del error de seguimiento requiere un registro del TCP durante la ejecución.
