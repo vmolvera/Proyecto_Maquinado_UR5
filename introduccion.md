@@ -6,16 +6,10 @@ nav_order: 2
 
 # Introducción
 
-El maquinado con un robot serial exige orientar la fresa y controlar su punto de herramienta (TCP) con respecto a la pieza. En este proyecto, los objetivos del grabado se programan en el marco **Superficie**, fijado sobre la placa. La fase de corte se modela a 1 mm por debajo de su cara superior.
+Este proyecto de Robótica estudia cómo utilizar un robot **Universal Robots UR5** para grabar las letras **IBERO** sobre una placa. El grabado plantea un problema de movimiento preciso. La punta de la fresa debe seguir el contorno de cada letra, mantener una orientación adecuada respecto a la superficie y retirarse de la pieza antes de pasar al siguiente trazo. La combinación de rectas y curvas en las letras permite estudiar distintos tipos de recorrido en una misma tarea.
 
-## Del objetivo al movimiento
+El UR5 es un robot de seis articulaciones. Para describir su movimiento durante el grabado se utiliza el **punto central de la herramienta (TCP)**, ubicado en la punta de la fresa. Expresar su posición respecto a la placa permite describir el dibujo sobre la superficie y distinguir cuándo la herramienta se aproxima, recorre un trazo o se retira. En el modelo, el corte se plantea a una profundidad nominal de 1 mm.
 
-La estación distingue los movimientos de aproximación, descenso, corte y retirada. Entre letras, la punta sale del material antes de desplazarse al inicio del siguiente trazo. El marco de trabajo permite definir esos puntos sobre la placa, mientras que la cinemática del UR5 relaciona las poses objetivo con sus seis articulaciones.
+El proyecto reúne la cinemática directa e inversa, el control cinemático y la planificación de trayectorias. La cinemática relaciona las posiciones de las articulaciones con la pose de la herramienta. El control cinemático permite estudiar cómo mover las articulaciones para que la punta siga una referencia de posición. La planificación define el recorrido y su evolución en el tiempo para reproducir la secuencia de grabado.
 
-## Entorno de trabajo
-
-| Componente | Función |
-| --- | --- |
-| MATLAB | Cinemática directa e inversa, Jacobianos, control cinemático y planificación |
-| RoboDK | Estación virtual, poses objetivo y reproducción del programa |
-| Python | Actualización de la malla de la placa durante la simulación |
+Los cálculos se desarrollan en **MATLAB** y el recorrido se reproduce en una estación virtual de **RoboDK**. Las gráficas cartesianas muestran cómo cambia la posición, la velocidad y la aceleración de la herramienta a lo largo de la trayectoria planificada. La grabación de la simulación muestra el movimiento del robot y de la fresa sobre la placa.
