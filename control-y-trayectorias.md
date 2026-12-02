@@ -31,12 +31,22 @@ q̇ = pinv(Jl) · v_comando
 | Horizonte de integración | 0 a 35 s |
 | Intervalo de salida de MATLAB | 0.1 s |
 
+## Posición inicial y respuesta esperada
+
+La [cinemática directa](cinematica-directa.html) da una posición inicial del TCP de **[0.56255, −0.38775, 0.608809] m** respecto a la base. Al restarla de la referencia se obtiene **e(0) = [−0.06255, 0.88775, −0.108809] m**. La corrección inicial apunta hacia X negativa, Y positiva y Z negativa. El mayor desplazamiento requerido está en el eje Y.
+
+Con las tres ganancias iguales a 1 s⁻¹, el modelo ideal con rango completo predice **e(t) = e(0) · exp(−t)**, con t expresado en segundos. La norma del error parte de 0.897 m y sería aproximadamente 0.330 m al segundo y 0.006 m a los cinco segundos. Estos valores se calculan con la expresión teórica. Para obtener el error numérico de la integración es necesario evaluar las configuraciones que devuelve MATLAB.
+
 ## Integración y reproducción
 
 1. Convertir la configuración inicial a radianes e integrar la ecuación de velocidades articulares con `ode45`.
 2. En cada evaluación, recalcular la posición y el Jacobiano a partir de los ángulos de ese instante. Aplicar la ley de control para que el integrador obtenga la siguiente configuración.
 3. Leer las configuraciones de la matriz `q` devuelta por MATLAB. El script toma una de cada diez filas, convierte los ángulos a grados y envía cada muestra a RoboDK con `MoveJ`. También envía explícitamente la configuración final.
 
-La respuesta puede evaluarse calculando X a partir de las configuraciones guardadas y comparando cada coordenada con 0.5 m. La norma de la diferencia al final de la simulación cuantifica qué tan cerca quedó la punta del punto deseado. El intervalo de salida corresponde a la integración en MATLAB. La reproducción en RoboDK se realiza con movimientos articulares sucesivos.
+El intervalo de 0.1 s espacia las muestras de salida de MATLAB. Dentro de la integración, `ode45` adapta su paso. Los tiempos de reproducción de `MoveJ` en RoboDK dependen de los movimientos articulares que ejecuta la estación.
+
+## Cómo evaluar el error
+
+Con cada fila de `q` se puede recalcular la posición del TCP y compararla con los **0.5 m** de referencia en cada eje. Una gráfica de X, Y y Z frente al tiempo permite observar cómo se aproxima cada coordenada a su objetivo. La norma **‖Xd − X‖** resume la distancia al punto deseado y su valor final indica qué tan cerca terminó la punta de la fresa. Para interpretar esa curva, la referencia exponencial es válida mientras el Jacobiano lineal conserve rango tres.
 
 [Ver la planificación del grabado](trayectorias.html)
